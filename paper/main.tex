@@ -1,0 +1,170 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\sisetup{group-separator={,},group-minimum-digits=4}
+\newcommand{\infeas}{\bot}
+
+\begin{document}
+
+\title{A Verified Saving-Goal Calculator for Student Installment Decisions and an LLM-Persona Pre-Test of Its Price-Framing Study}
+
+\author{\IEEEauthorblockN{Gumar Nurtore and Kydyralina Akniet}
+\IEEEauthorblockA{Narxoz University, Almaty, Kazakhstan}}
+
+\maketitle
+
+\begin{abstract}
+Students offered an installment plan may see a small monthly payment without seeing how it delays a saving goal. We present a deterministic calculator that returns the months needed to reach a goal with and without a four-payment purchase, and we check it in three ways. First, both timelines agree with an independent month-by-month simulation on all 330 synthetic profiles and on 97 boundary cases. Second, a five-session benchmark against a pre-stated 1\,ms requirement gives a single-profile median of \SI{16}{\micro\second} and a marginal cost of \SI{1.27}{\micro\second} per profile. Third, we pre-test the planned three-group price-framing study on 120 language-model personas instead of rule-generated answers. The personas reproduce the arithmetic of the offer but show no framing or guidance effect. Their purchase intention follows stated need for the product ($r=0.75$), an item the questionnaire collected but the original analysis plan did not use. These are properties of the instrument and the model, not evidence about students.
+\end{abstract}
+
+\begin{IEEEkeywords}
+installment payments, saving goals, rule-based calculator, software verification, LLM-simulated respondents
+\end{IEEEkeywords}
+
+\section{Introduction}
+A student can know the monthly price of a purchase without knowing how much it delays another goal. Mental accounting and the decoupling of payment from consumption suggest why a small installment may feel cheaper than its total \cite{thaler1999,prelec1998}, and installment offers do raise purchases \cite{maesen2025}. Our project plans an interface that makes the trade-off explicit for university students in Almaty: an explicit goal timeline rather than an emotional cue such as a future-self image \cite{hershfield2011}. Evidence from one country's payment environment may not transfer to another \cite{seldal2022}, so the design has to be tested locally.
+
+Before a study with students, two things must be established: the timeline arithmetic has to be correct, and the questionnaire has to be able to detect the planned effects. The Task~4 version of this paper measured only runtime against a constant reminder on one host. Reviewers asked for independent verification of the calculator, a practical latency criterion, a comparator that solves the same task, multi-session measurement and an honest framing. Recruiting, consenting and randomizing students was not possible within the course timeline. We therefore replace the rule-generated survey answers with LLM-simulated respondents (``silicon samples'') \cite{argyle2023,aher2023}. Such samples can be cheaper and faster than people, but they are known to be less variable and to reflect the model's stereotypes \cite{santurkar2023,bisbee2024}. We use them only to pre-test the instrument.
+
+We ask three technical questions. TQ1: do both returned timelines match an independent reference? TQ2: does single-profile latency meet a 1\,ms requirement, and what does each profile cost? TQ3: in a pre-test of the A/B/C design, do LLM personas respond to price emphasis and personalized guidance, and what drives their purchase intention? The behavioral research questions on real students (attainability and saving intention, price emphasis, moderation by baseline attainability, effect of guidance) remain open.
+
+Contributions: (i)~a formally specified calculator verified against an independent simulation, with branch coverage; (ii)~a multi-session benchmark with a pre-stated requirement, a same-task comparator and paired uncertainty; (iii)~an archived LLM-persona pre-test that exposes a missing covariate (product need) and the limits of LLM respondents.
+
+\section{Methods}
+\subsection{Calculator}
+Let $I$ be monthly income, $E$ essential spending excluding existing installments, $D$ existing monthly payments, $G$ the goal and $S$ current goal savings (non-negative whole KZT). Available funds and the remaining goal are
+\begin{equation}
+F = I - E - D,\qquad R=\max(0,G-S).
+\end{equation}
+The source CSV's essential-spending field includes $D$; the loader subtracts $D$ before calling the calculator. Without the purchase,
+\begin{equation}
+T_0=\begin{cases}0,& R=0,\\ \lceil R/F\rceil,& R>0,\ F>0,\\ \infeas,&\text{otherwise,}\end{cases}
+\end{equation}
+where $\infeas$ means no feasible timeline. For $k=4$ payments of $p=6000$ and $H=F-p$, cases evaluated top to bottom:
+\begin{equation}
+T_1=\begin{cases}0,& R=0,\\ \infeas,& F\le 0 \text{ or } H<0,\\ \lceil R/H\rceil,& H>0,\ R\le kH,\\ k+\left\lceil \max(0,R-kH)/F\right\rceil,&\text{otherwise.}\end{cases}
+\end{equation}
+An affordability warning is returned whenever $H<0$. The model assumes stable income and expenses and saving of all free funds; it excludes interest, fees, emergencies and inflation, so a timeline is a conditional calculation, not a forecast.
+
+\subsection{Verification (TQ1)}
+A separate reference adds $F$ (minus $p$ in months $1..k$ when purchasing) month by month until $R$ is met. We compare both timelines and the warning flag on all 330 workload profiles and on a 97-case grid crossing $F\in\{-6000,-1,0,1,p-1,p,p+1,\dots\}$ with $R\in\{0,1,\dots\}$, plus exact $R=kH$ and $R=kH+1$ and a completed goal with an unaffordable payment. We also count which branch of Eq.~(3) each profile reaches. Nothing in this check is timed.
+
+\subsection{Benchmark (TQ2)}
+\emph{Requirement}, fixed before the run: one profile must be processed in under 1\,ms, at least an order of magnitude below a network round trip and far below a language-model call. \emph{Methods}: the generic reminder of Task~4 (\emph{Baseline}); the calculator (\emph{Proposed}, earlier also called ``personalized''); and \emph{MonthSim}, which returns the same two timelines and warning by month-by-month simulation, i.e., a comparator solving the same task. \emph{Loads}: 1, 10, 100, 1000 and 10\,000 profiles (above 330 the shuffled profiles are cycled). Table~\ref{tab:config} lists the protocol. One observation is one sequential batch, including construction of output dictionaries. Each of five sessions is a fresh Python process; within a session every repeat block runs all 15 method--load cells in random order. We report medians with hierarchical bootstrap intervals (resampling sessions, then blocks within sessions), paired within-block differences and ratios, and a fit of median latency $=a+b\,n$.
+
+\begin{table}[t]
+\caption{Benchmark protocol and seeds}
+\label{tab:config}
+\centering\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Host & Intel Core i5-13420H, 15.7\,GB RAM, Win.~11 (26100)\\
+Runtime / power plan & CPython 3.12.10 / High performance\\
+Timer & \texttt{perf\_counter\_ns}, 100\,ns resolution\\
+Sessions / warm-up / measured & 5 / 10 / 100 blocks per session\\
+Garbage collector & off inside timed region, collected before\\
+Code revision & commit \texttt{d901d04} (clean tree)\\
+Profile generator seeds & profiles 3242, labels 3243,\\
+ & rule answers 3244, row order 3245\\
+Benchmark / persona / bootstrap & 5001--5005 / 3246 / 3242, 3247\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Synthetic profiles}
+The 330 profiles are drawn by fixed rules from 24 student situations and 12 goal types; ranges are design assumptions, not estimates for Almaty. Work income is 45--190k KZT (part-time), 20--260k (freelance) or 150--360k (full-time); family support 20--200k without a job; rent 10--35k (dormitory) or 45--120k; living costs 15--90k; 30\% have existing installments of 5--40k; goals range from 30k to 1.2M KZT with horizons of 3--24 months. Deficit budgets are kept. We treat the set as a stress-test workload, not as a sample of students.
+
+\subsection{LLM-persona pre-test (TQ3)}
+We drew 40 profiles per group (seed 3246). Each persona received only situational inputs (budget, habits, personality descriptors, goal, and the state of the current headphones) and none of the rule-generated answers. All personas saw headphones at 24\,000 KZT payable as four fees-free installments of 6000 KZT. Group A emphasized the total price with generic guidance; B emphasized the installment with the same guidance; C used B's display with personalized guidance computed from the persona's budget. Respondents were Claude Code subagents (\texttt{claude-sonnet-5-5}, default sampling). Each session answered 10 personas of one group only, so no session saw another condition; 12 sessions in all. A persona answered pre-exposure attainability, saving intention and headphone need (1--7) before opening the card, then the same two items, purchase intention, the total price and a reason.
+
+The primary contrast is $\theta=\overline{\Delta}_C-\overline{\Delta}_B$, where $\Delta_i=a_i^{post}-a_i^{pre}$ is a persona's change in attainability and $\overline{\Delta}_g$ is its mean within group $g$; the secondary contrast is B$-$A on purchase intention. Intervals resample sessions within group, then personas within session (2000 draws). We compare with the rule-based answers stored for the same 120 profiles. Two sessions (B3, C3) reported opening cards before saving pre-answers; we report a sensitivity analysis without them. Raw files and prompts are archived.
+
+\section{Results}
+\subsection{Calculator correctness (TQ1)}
+Both timelines and the warning matched the reference in 330/330 workload profiles and 97/97 grid cases. In the workload, 244 profiles reach the goal during the installment months, 44 after them, and 42 have no feasible purchase timeline (warning); no profile has a completed goal, which only the grid and the unit tests cover. The 19 earlier unit tests also pass.
+
+\subsection{Execution cost (TQ2)}
+All 7\,500 measured batches succeeded. Table~\ref{tab:lat} and Fig.~\ref{fig:lat} give the results. A single profile took a median of \SI{16.3}{\micro\second} (95\% CI upper bound \SI{25}{\micro\second}), so the 1\,ms requirement is met with a margin of about 40 times. The fitted marginal cost is \SI{1.27}{\micro\second} per profile [1.26, 1.27] with \SI{23}{\micro\second} fixed overhead; Task~4's single session (\SI{429}{\micro\second} at 330 profiles) agrees with this fit (\SI{441}{\micro\second}). Session medians at 10\,000 profiles ranged only 12.56--12.75\,ms. The paired Proposed$-$Baseline difference is \SI{7.7}{\micro\second} [4.5, 9.5] for one profile; the ratio grows from 2.8 to 19.2 with load because Baseline does almost nothing, so we do not interpret it as inefficiency. MonthSim, which solves the same task, needs only 0.54 [0.53, 0.55] of the calculator's time at 10\,000 profiles: the calculator's cost is dominated by input validation and the larger output dictionary, not by the arithmetic.
+
+\begin{table}[t]
+\caption{Median batch latency in \si{\micro\second} [hierarchical 95\% CI]; 500 batches per cell}
+\label{tab:lat}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$n$ & Baseline & Proposed & MonthSim\\
+\midrule
+1 & 9.2 [6.4, 19.4] & 16.3 [14.6, 25.1] & 11.2 [9.2, 14.8]\\
+100 & 17.1 [16.1, 20.7] & 159 [156, 168] & 93.8 [89.9, 102]\\
+10\,000 & 660 [652, 673] & 12\,677 [12\,578, 12\,750] & 6\,851 [6\,796, 6\,894]\\
+\midrule
+$b$ (\si{\micro\second}/profile) & 0.065 & 1.265 & 0.683\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.93\columnwidth]{figures/final_latency_vs_load.pdf}
+\caption{Median batch latency and hierarchical 95\% intervals (log--log). The dashed line is the single-profile requirement; larger batches are shown to estimate per-profile cost, not as a requirement.}
+\label{fig:lat}
+\end{figure}
+
+\subsection{LLM-persona pre-test (TQ3)}
+Personas recognized the total price (92.5--97.5\% answered 24\,000 KZT) and their stated headphone need tracked the situation they were given ($r=0.92$). However, 85\% did not change their attainability rating after the card, and the planned contrasts were near zero (Table~\ref{tab:pers}, Fig.~\ref{fig:pers}). The primary C$-$B estimate was $-0.02$ points [$-0.25$, 0.20] and B$-$A purchase intention $-0.25$ [$-1.10$, 0.60]; excluding sessions B3 and C3 did not change this ($0.03$ and $-0.19$). Purchase intention was explained by stated need ($r=0.75$; 0.65 points per need point, $R^2=0.56$) and not by condition ($R^2=0.004$). Personas with a monthly surplus below the payment reported lower intention (2.5 vs. 4.1). Saving intention fell slightly in every group ($-0.30$ to $-0.38$). The rule-based answers for the same profiles were twice as variable (SD of attainability change 0.78 vs. 0.38) and contained a positive C$-$B shift built into the generator.
+
+\begin{table}[t]
+\caption{Planned contrasts on the same 120 profiles [cluster 95\% CI]}
+\label{tab:pers}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & C$-$B attainability change & B$-$A purchase intention\\
+\midrule
+Rule generator & $+0.20$ [$-0.15$, 0.55] & $-0.20$ [$-1.25$, 0.85]\\
+LLM personas & $-0.02$ [$-0.25$, 0.20] & $-0.25$ [$-1.10$, 0.60]\\
+\ \ without B3, C3 & $+0.03$ [$-0.23$, 0.30] & $-0.19$ [$-1.06$, 0.70]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/final_personas.pdf}
+\caption{Left: planned contrasts from the rule-based generator and from LLM personas for the same profiles. Right: stated headphone need versus purchase intention (jittered), by group.}
+\label{fig:pers}
+\end{figure*}
+
+\section{Discussion and Limitations}
+The calculator is correct on every tested case and cheap: its latency is negligible next to the costs that would dominate an application, a network request or a model call. A simpler simulation would be faster still, so the implementation is a design choice for readable output, not an optimization.
+
+The pre-test changed the study design more than the benchmark did. First, purchase intention was left largely to product need. The questionnaire already asks about need before exposure (item 16), but the analysis plan ignored it; we add it to the protocol as a planned covariate and moderator, and recommend stratifying allocation by it. Second, a fixed 1--7 attainability item barely moved after one card; the human study needs a sample size computed for a small effect and possibly a more sensitive outcome (e.g., estimated months to goal). Third, the guidance text should state the delay in months, which the calculator computes but the card did not show.
+
+\emph{Validity.} LLM personas are not students: their answers reflect the model's view of a described person, are less variable than human answers, and cannot show whether framing works on people \cite{santurkar2023,bisbee2024}. A null result here does not mean a null effect in students. Each session answered ten personas in sequence, so answers within a session are not independent; our intervals resample sessions for this reason. Two sessions deviated from the answer order. Timing comes from one laptop, although five sessions agreed closely; mobile devices and concurrent requests were not measured. The synthetic budgets are design assumptions.
+
+\section{Conclusion}
+The timeline calculator is verified and fast enough by a wide margin. An LLM-persona pre-test, used instead of rule-generated answers, showed no framing effect and revealed that product need, not price presentation, drives simulated purchase intention. The next step is a pre-registered study with students that measures need before exposure, shows the delay in months, and is powered for a small effect. Code, raw logs, persona prompts and answers, and a one-command reproduction script are available.\footnote{\url{https://github.com/nurtore067/student-saving-research}, release \texttt{final-exam-v1}; the benchmark ran at commit \texttt{d901d04}.}
+
+\section*{AI-Use Statement}
+Claude (Anthropic) assisted with code, the persona simulation and editing; ChatGPT assisted in earlier tasks. The authors checked all results and are responsible for the content.
+
+\begin{thebibliography}{10}
+\bibitem{thaler1999} R. H. Thaler, ``Mental accounting matters,'' \emph{J. Behav. Decis. Mak.}, vol. 12, no. 3, pp. 183--206, 1999.
+\bibitem{prelec1998} D. Prelec and G. Loewenstein, ``The red and the black: Mental accounting of savings and debt,'' \emph{Marketing Sci.}, vol. 17, no. 1, pp. 4--28, 1998.
+\bibitem{maesen2025} S. Maesen and D. Ang, ``Buy now, pay later: Impact of installment payments on customer purchases,'' \emph{J. Marketing}, vol. 89, no. 3, pp. 13--35, 2025.
+\bibitem{hershfield2011} H. E. Hershfield \emph{et al.}, ``Increasing saving behavior through age-progressed renderings of the future self,'' \emph{J. Marketing Res.}, vol. 48, no. SPL, pp. S23--S37, 2011.
+\bibitem{seldal2022} M. M. N. Seldal and E. K. Nyhus, ``Financial vulnerability, financial literacy, and the use of digital payment technologies,'' \emph{J. Consum. Policy}, vol. 45, no. 2, pp. 281--306, 2022.
+\bibitem{argyle2023} L. P. Argyle, E. C. Busby, N. Fulda, J. R. Gubler, C. Rytting, and D. Wingate, ``Out of one, many: Using language models to simulate human samples,'' \emph{Political Analysis}, vol. 31, no. 3, pp. 337--351, 2023.
+\bibitem{aher2023} G. V. Aher, R. I. Arriaga, and A. T. Kalai, ``Using large language models to simulate multiple humans and replicate human subject studies,'' in \emph{Proc. ICML}, PMLR 202, 2023, pp. 337--371.
+\bibitem{santurkar2023} S. Santurkar, E. Durmus, F. Ladhak, C. Lee, P. Liang, and T. Hashimoto, ``Whose opinions do language models reflect?'' in \emph{Proc. ICML}, PMLR 202, 2023, pp. 29971--30004.
+\bibitem{bisbee2024} J. Bisbee, J. D. Clinton, C. Dorff, B. Kenkel, and J. M. Larson, ``Synthetic replacements for human survey data? The perils of large language models,'' \emph{Political Analysis}, vol. 32, no. 4, pp. 401--416, 2024.
+\end{thebibliography}
+
+\end{document}

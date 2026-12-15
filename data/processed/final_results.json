@@ -1,0 +1,173 @@
+{
+  "benchmark_fits": {
+    "Baseline": {
+      "a_us": 12.813757861635306,
+      "b_us_per_profile": 0.06487095767184088,
+      "a_ci": [
+        11.72725530660389,
+        15.707134761530535
+      ],
+      "b_ci": [
+        0.06406875197879339,
+        0.06612089337284882
+      ]
+    },
+    "Proposed": {
+      "a_us": 23.429795597486056,
+      "b_us_per_profile": 1.2654127461085936,
+      "a_ci": [
+        20.312132796122913,
+        29.128500720651676
+      ],
+      "b_ci": [
+        1.255448081131755,
+        1.2725830312253597
+      ]
+    },
+    "MonthSim": {
+      "a_us": 21.786687631027917,
+      "b_us_per_profile": 0.682995820524243,
+      "a_ci": [
+        19.311189399896225,
+        26.33480280398428
+      ],
+      "b_ci": [
+        0.6775043590058544,
+        0.6874508123029345
+      ]
+    },
+    "requirement": {
+      "threshold_us": 1000.0,
+      "single_profile_median_us": 16.25,
+      "single_profile_ci_high_us": 25.049999999999997,
+      "met": true
+    }
+  },
+  "personas": {
+    "n": 120,
+    "n_per_group": {
+      "A": 40,
+      "B": 40,
+      "C": 40
+    },
+    "group_means": {
+      "goal_attainability_pre": {
+        "A": 4.675,
+        "B": 4.675,
+        "C": 4.775
+      },
+      "goal_change": {
+        "A": -0.075,
+        "B": -0.1,
+        "C": -0.125
+      },
+      "saving_change": {
+        "A": -0.35,
+        "B": -0.375,
+        "C": -0.3
+      },
+      "purchase_intention_post": {
+        "A": 4.025,
+        "B": 3.775,
+        "C": 3.8
+      },
+      "headphone_need": {
+        "A": 4.425,
+        "B": 4.25,
+        "C": 3.975
+      },
+      "total_cost_correct": {
+        "A": 0.975,
+        "B": 0.925,
+        "C": 0.975
+      }
+    },
+    "group_sd": {
+      "goal_change": {
+        "A": 0.267,
+        "B": 0.304,
+        "C": 0.516
+      },
+      "purchase_intention_post": {
+        "A": 1.702,
+        "B": 1.656,
+        "C": 1.924
+      }
+    },
+    "share_goal_change_zero": 0.85,
+    "llm_contrasts": {
+      "primary_C_minus_B_goal_change": {
+        "estimate": -0.024999999999999994,
+        "ci_low": -0.25,
+        "ci_high": 0.2,
+        "p_perm": 1.0,
+        "cohens_d": -0.05906244232186182
+      },
+      "secondary_B_minus_A_purchase": {
+        "estimate": -0.25000000000000044,
+        "ci_low": -1.1,
+        "ci_high": 0.6000000000000001,
+        "p_perm": 0.5662168915542228,
+        "cohens_d": -0.14887621774802418
+      }
+    },
+    "rule_contrasts": {
+      "primary_C_minus_B_goal_change": {
+        "estimate": 0.19999999999999998,
+        "ci_low": -0.15000000000000002,
+        "ci_high": 0.5506249999999966,
+        "p_perm": 0.26786606696651677,
+        "cohens_d": 0.28375364144316817
+      },
+      "secondary_B_minus_A_purchase": {
+        "estimate": -0.20000000000000018,
+        "ci_low": -1.2499999999999996,
+        "ci_high": 0.8506249999999971,
+        "p_perm": 0.6676661669165417,
+        "cohens_d": -0.1111815237361194
+      }
+    },
+    "sd_llm_vs_rule": {
+      "goal_change": [
+        0.37573457465108967,
+        0.7821091214601376
+      ],
+      "purchase": [
+        1.7534280150384187,
+        1.7228079483479164
+      ]
+    },
+    "sensitivity_without_B3_C3": {
+      "n": 100,
+      "primary_C_minus_B_goal_change": {
+        "estimate": 0.033333333333333326,
+        "ci_low": -0.23333333333333334,
+        "ci_high": 0.30083333333332885,
+        "p_perm": 1.0,
+        "cohens_d": 0.07277914298044484
+      },
+      "secondary_B_minus_A_purchase": {
+        "estimate": -0.19166666666666687,
+        "ci_low": -1.0583333333333331,
+        "ci_high": 0.7002083333333323,
+        "p_perm": 0.6746626686656672,
+        "cohens_d": -0.11462262499121453
+      }
+    },
+    "need_model": {
+      "coef_need": 0.6464413722478233,
+      "coef_B": -0.1368727598566314,
+      "coef_C": 0.06589861751152068,
+      "r2_with_need": 0.5618159387273671,
+      "r2_condition_only": 0.004145408163265252,
+      "corr_need_purchase": 0.7479841385374123,
+      "need_answer_vs_input_corr": 0.9169405339503957
+    },
+    "deficit_personas": {
+      "n": 20,
+      "mean_purchase": 2.5,
+      "mean_purchase_others": 4.14
+    },
+    "empty_confusion_share": 0.7583333333333333
+  }
+}

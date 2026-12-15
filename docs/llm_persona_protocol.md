@@ -48,3 +48,17 @@ completeness and that every `_pre.json` was written before its `_post.json`.
 stereotypes of a group (Argyle et al., 2023; Santurkar et al., 2023; Bisbee et al., 2024). One session answers
 10 personas in sequence, so answers within a session are not independent; analysis therefore also reports
 session-level variation. Results characterise the instrument and the model, not Almaty students.
+
+## Run record (2026-12-15)
+
+All 12 sessions completed; 120/120 personas have both answer files and all values are in range
+(`scripts/collect_llm_personas.py`). Deviations reported by the sessions themselves at hand-back:
+
+| Session | Self-reported deviation | Handling |
+|---|---|---|
+| B3 | Read all 10 profiles and all 10 cards before writing any file (the output folder did not exist at first); pre answers were decided before the cards were read but not saved before. | Flagged `protocol_deviation`; sensitivity analysis without B3 and C3 |
+| C3 | Opened the card files before writing pre files (a failed shell call delayed the writes). | Same |
+| B4 | Read 5 profiles, wrote 5 pre files, then read 5 cards (batches of five instead of one by one); every pre file was still written before its card was read. | Kept |
+
+File modification times therefore cannot prove the order for B3 and C3. Excluding both sessions does not
+change the conclusions (`data/processed/final_results.json`, key `sensitivity_without_B3_C3`).
