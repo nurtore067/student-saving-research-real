@@ -1,0 +1,16 @@
+{
+  "workload_profiles": 330,
+  "workload_timeline_mismatches": 0,
+  "grid_cases": 97,
+  "grid_mismatches": 0,
+  "eq4_branch_counts": {
+    "infeasible (F<=0 or H<0)": 42,
+    "reached after installments": 44,
+    "reached during installments": 244
+  },
+  "warning_profiles": 42,
+  "details": {
+    "workload": {},
+    "grid": {}
+  }
+}

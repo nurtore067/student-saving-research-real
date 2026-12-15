@@ -1,0 +1,727 @@
+{
+ "seed": 3246,
+ "per_group": 40,
+ "batch_size": 10,
+ "personas": [
+  {
+   "participant_id": "SYN_0294",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0227",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0251",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0220",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0232",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0099",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0270",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0064",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0221",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0120",
+   "group": "A",
+   "batch": "A1",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0244",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0284",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0049",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0328",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0009",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0282",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0306",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0062",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0087",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0206",
+   "group": "A",
+   "batch": "A2",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0266",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0111",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0293",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0020",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0133",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0052",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0024",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0040",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0226",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0285",
+   "group": "A",
+   "batch": "A3",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0090",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0137",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0234",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0095",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0174",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0212",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0258",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0263",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0006",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0153",
+   "group": "A",
+   "batch": "A4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0166",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0030",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0025",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0144",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0070",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0307",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0057",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0170",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0209",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0039",
+   "group": "B",
+   "batch": "B1",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0134",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0151",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0295",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0215",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0298",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0207",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0254",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0113",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0122",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0045",
+   "group": "B",
+   "batch": "B2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0012",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0141",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0011",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0114",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0231",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0046",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0186",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0224",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0217",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0004",
+   "group": "B",
+   "batch": "B3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0069",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0044",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0319",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0261",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0301",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 5
+  },
+  {
+   "participant_id": "SYN_0273",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0197",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0079",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0194",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0242",
+   "group": "B",
+   "batch": "B4",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0172",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0096",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0325",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0043",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0041",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0033",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0127",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0131",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0223",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0149",
+   "group": "C",
+   "batch": "C1",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0175",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0297",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0264",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0077",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0123",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0054",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0246",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0097",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0138",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0015",
+   "group": "C",
+   "batch": "C2",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0037",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0291",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0327",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0185",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0005",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0245",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 1
+  },
+  {
+   "participant_id": "SYN_0253",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0214",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0038",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0256",
+   "group": "C",
+   "batch": "C3",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0063",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0255",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0267",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0213",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 4
+  },
+  {
+   "participant_id": "SYN_0080",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0279",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 3
+  },
+  {
+   "participant_id": "SYN_0192",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 2
+  },
+  {
+   "participant_id": "SYN_0159",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 7
+  },
+  {
+   "participant_id": "SYN_0017",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 6
+  },
+  {
+   "participant_id": "SYN_0135",
+   "group": "C",
+   "batch": "C4",
+   "headphone_need_source": 4
+  }
+ ]
+}
