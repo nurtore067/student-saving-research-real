@@ -36,7 +36,7 @@ asking a language model again gives different answers.
 
 | Path | Purpose |
 |---|---|
-| `paper/main.tex`, `paper/figures/` | Final IEEE paper (compile on Overleaf or with `pdflatex`) |
+| `paper/P821_final.pdf` | **Final paper (PDF)**; source `paper/main.tex` + `paper/figures/` (Overleaf, pdflatex or tectonic) |
 | `src/mentor_preview.py` | The calculator (`plan_preview`) |
 | `src/verify_calculator.py` | Independent reference simulation, boundary grid, branch counts |
 | `src/final_benchmark.py` | 5-session benchmark: Baseline / Proposed / MonthSim, loads 1–10,000 |
