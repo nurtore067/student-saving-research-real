@@ -1,6 +1,6 @@
 """Merge raw LLM-persona answers into one CSV and check them.
 
-Checks: every persona has both files, values are in range, and records the
+Checks: every persona has both files and values are in range; records the
 protocol deviations self-reported by the sessions (see docs/llm_persona_protocol.md).
 Run: python scripts/collect_llm_personas.py
 """
@@ -33,8 +33,7 @@ def main() -> None:
             problems.append(f"missing files for {m['participant_id']}")
             continue
         row = {**json.loads(pre_f.read_text(encoding='utf-8')), **json.loads(post_f.read_text(encoding='utf-8'))}
-        row.update(group=m['group'], session=m['batch'], protocol_deviation=m['batch'] in DEVIATIONS,
-                   pre_written_before_post=pre_f.stat().st_mtime <= post_f.stat().st_mtime)
+        row.update(group=m['group'], session=m['batch'], protocol_deviation=m['batch'] in DEVIATIONS)
         s = source.loc[m['participant_id']]
         row.update(monthly_available_kzt=int(s.monthly_income_kzt - s.monthly_essential_kzt),
                    headphone_need_input=int(s.headphone_need), rule_goal_change=int(s.goal_change),

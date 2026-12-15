@@ -27,6 +27,7 @@ data/private/
 data/raw/*
 !data/raw/test_run.jsonl
 !data/raw/run_metadata.json
+!data/raw/final/
 data/real/
 
 # Outputs and potentially large artifacts

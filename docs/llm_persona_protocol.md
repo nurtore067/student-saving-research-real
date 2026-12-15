@@ -41,8 +41,8 @@ inform the pre answers.
 >    "не знаю"); Q23 confusion_comment_ru (short, may be empty); reason_ru (one or two sentences in first person
 >    explaining the purchase answer). Write as JSON to `<raw>/<ID>_post.json`.
 
-`scripts/collect_llm_personas.py` merges the files into `data/llm_personas/llm_responses.csv` and checks ranges,
-completeness and that every `_pre.json` was written before its `_post.json`.
+`scripts/collect_llm_personas.py` merges the files into `data/llm_personas/llm_responses.csv` and checks ranges
+and completeness. The answer order cannot be proven from file times; it rests on the sessions' own reports below.
 
 **Limitations.** LLM respondents are known to be less variable than people and to reflect the model's
 stereotypes of a group (Argyle et al., 2023; Santurkar et al., 2023; Bisbee et al., 2024). One session answers
