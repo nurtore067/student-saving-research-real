@@ -118,7 +118,7 @@ text(s, 0.6, 5.95, 12.3, 1.0, [[('Statistics: ', {'bold': True}),
 notes(s, 'Калькулятор считает свободные деньги и два срока — без покупки и с рассрочкой. '
          'Проверка 1: сверяем с независимой помесячной симуляцией и граничными случаями. '
          'Проверка 2: время работы, три метода, включая симуляцию, решающую ту же задачу, нагрузки от 1 до 10 000, 5 сессий. '
-         'Проверка 3: живых студентов в срок курса набрать не смогли, поэтому дизайн A/B/C проверили на 120 ИИ-персонах. '
+         'Проверка 3: опрос студентов мы не проводили — эксперимент с тремя группами и вопросами о личных деньгах требует согласия, набора и этической проверки. Поэтому сначала проверили дизайн A/B/C на 120 ИИ-персонах. '
          'Каждая сессия видит только одну группу — как в межгрупповом эксперименте; сначала ответы «до», потом карточка. '
          'Это предварительный тест анкеты, а не данные о студентах.  (~90 c)')
 
@@ -178,7 +178,7 @@ text(s, 0.6, 1.3, 6.2, 5.5, [
     f"fit: a = {f['Proposed']['a_us']:.0f} µs, b = {f['Proposed']['b_us_per_profile']:.2f} µs/profile"], size=15)
 text(s, 7.1, 1.3, 5.7, 5.5, [
     [('Why LLM personas, not students?', {'bold': True, 'color': ORANGE})],
-    'Consent + recruitment + randomisation not feasible in course time; used only to pre-test the instrument.',
+    'We did not survey students: a 3-group study on personal budgets needs consent, recruitment and ethics review. Personas only pre-test the instrument; the human study is next.',
     [('Why trust them at all?', {'bold': True, 'color': ORANGE})],
     'We don’t for effects. They got the price right (93–98%) and need tracked the given situation (r = 0.92).',
     [('Sessions not independent?', {'bold': True, 'color': ORANGE})],
