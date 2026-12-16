@@ -21,6 +21,7 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 R = json.loads((ROOT / 'data/processed/final_results.json').read_text(encoding='utf-8'))
 BENCH = list(csv.DictReader((ROOT / 'data/processed/final_benchmark_summary.csv').open(encoding='utf-8')))
+REAL = json.loads((ROOT / 'data/processed/real_results.json').read_text(encoding='utf-8'))
 VERIFY = json.loads((ROOT / 'data/processed/calculator_verification.json').read_text(encoding='utf-8'))
 
 INK, WHITE = RGBColor(0x15, 0x17, 0x1C), RGBColor(0xFF, 0xFF, 0xFF)
@@ -116,11 +117,10 @@ def notes(slide, s):
     slide.notes_slide.notes_text_frame.text = s
 
 
-P = R['personas']
 F = R['benchmark_fits']
-CB = P['llm_contrasts']['primary_C_minus_B_goal_change']
-BA = P['llm_contrasts']['secondary_B_minus_A_purchase']
-NEED = P['need_model']
+RB = REAL['base']
+SM, SP = REAL['sensitivity']['income_-10%'], REAL['sensitivity']['income_+10%']
+pct = lambda v: f'{100 * v:.0f}%'
 SINGLE = F['requirement']['single_profile_median_us']
 SINGLE_HI = F['requirement']['single_profile_ci_high_us']
 N_CASES = VERIFY['workload_profiles'] + VERIFY['grid_cases']
@@ -172,7 +172,7 @@ notes(s, '[0:00–1:00]\n'
          'Пример на слайде: после расходов остаётся 25 000, до цели 80 000. Без покупки цель через 4 месяца. '
          'С рассрочкой 4 месяца по 6 000 откладывается по 19 000, и нужен пятый месяц. '
          'Мы сделали калькулятор, который показывает эту задержку до покупки. '
-         'В Task 4 его никто независимо не проверял, а дизайн эксперимента A/B/C не тестировался. Сегодня три проверки.')
+         'В Task 4 его никто независимо не проверял и он работал только на синтетических бюджетах. Сегодня три проверки, третья на реальных данных студентов.')
 
 # ================================================================== 2  method (light)
 s = prs.slides.add_slide(BLANK)
@@ -183,8 +183,8 @@ checks = [
      'Compared with an independent month-by-month simulation on 330 synthetic budgets and 97 edge cases.'),
     ('2', 'Is it fast enough?',
      'Limit fixed before the run: 1 ms per profile. Three methods, 1 to 10 000 profiles, 5 separate sessions.'),
-    ('3', 'Does the A/B/C study design work?',
-     '120 LLM personas stand in for students, 40 per card. Each session sees one card: answer, read the card, answer again.'),
+    ('3', 'What does it say to real students?',
+     f'Real bank transactions of {REAL["n_used"]} students from a public randomised savings trial. Goal £1 000, purchase 4 × £150.'),
 ]
 for i, (n, q, d) in enumerate(checks):
     y = 1.75 + i * 1.6
@@ -192,38 +192,35 @@ for i, (n, q, d) in enumerate(checks):
     text(s, 1.4, y, 5.3, 0.45, q, size=21, color=INK, font=HEAD)
     text(s, 1.4, y + 0.5, 5.2, 0.9, d, size=14, color=GREY)
 
-# what the personas saw: the three product cards
-text(s, 7.35, 1.55, 5.3, 0.3, 'WHAT EACH GROUP SAW  ·  headphones, 24 000 ₸', size=11, color=GREY, bold=True)
-cards = [
-    ('A', '24 000 ₸', 'or 4 × 6 000 ₸', 'Generic tip: compare the price with your budget and goal.', False),
-    ('B', '4 × 6 000 ₸', '24 000 ₸ in total', 'Same generic tip.', False),
-    ('C', '4 × 6 000 ₸', '24 000 ₸ in total', 'Your goal needs ≈ 67 000 ₸ a month. After the payment you still have 184 000 ₸.', True),
-]
-for i, (g, big, small, tip, personal) in enumerate(cards):
+# the real dataset
+text(s, 7.35, 1.55, 5.3, 0.3, 'REAL DATA  ·  SAVINGS TRIAL (MENDELEY, CC BY 4.0)', size=11, color=GREY, bold=True)
+facts = [(str(REAL['n_used']), 'students, Warwick (UK) and Monash (Australia)'),
+         ('29 850', 'anonymised bank transactions over ~3 months'),
+         ('3 arms', 'control, habit, goal-setting (randomised)')]
+for i, (big, small) in enumerate(facts):
     y = 1.95 + i * 1.5
-    rect(s, 7.35, y, 5.3, 1.3, SOFT if not personal else WHITE, line=None if not personal else INK)
-    badge(s, 7.55, y + 0.2, g, size=0.38, fill=INK, fg=WHITE)
-    text(s, 8.15, y + 0.14, 2.2, 0.5, big, size=24, color=INK, font=HEAD)
-    text(s, 8.15, y + 0.66, 2.2, 0.3, small, size=12, color=GREY)
-    text(s, 10.35, y + 0.18, 2.1, 1.0, tip, size=11, color=INK if personal else GREY, bold=personal)
+    rect(s, 7.35, y, 5.3, 1.3, SOFT)
+    text(s, 7.6, y + 0.18, 2.2, 0.8, big, size=36, color=INK, font=HEAD)
+    text(s, 9.85, y + 0.28, 2.6, 0.9, small, size=13, color=GREY)
 text(s, 0.7, 6.55, 11.9, 0.3,
-     'Intervals: hierarchical bootstrap, sessions first, then blocks or personas.  Planned contrasts: C − B and B − A.',
+     'Per student: money in and money out per 30 days → income and spending in the same formula. AUD → GBP at 0.58.',
      size=11, color=GREY)
 footer(s, 2)
 notes(s, '[1:00–2:30]\n'
          'Калькулятор считает свободные деньги и два срока: без покупки и с рассрочкой. '
          'Первая проверка: сверяем оба срока с независимой помесячной симуляцией на 330 бюджетах и 97 граничных случаях. '
          'Вторая: скорость. Порог 1 мс на профиль мы зафиксировали до запуска. Три метода, нагрузки от 1 до 10 000, 5 отдельных сессий. '
-         'Третья: студентов мы не опрашивали. Эксперимент с тремя группами и вопросами о личных деньгах требует согласия, набора и этической проверки. '
-         'Поэтому сначала проверили сам дизайн на 120 ИИ-персонах. Справа карточки: A показывает полную цену, B крупно платёж, '
-         'C тот же платёж плюс личный расчёт по цели. Каждая сессия видит только одну карточку: ответы до, карточка, ответы после.')
+         'Третья: студентов сами мы не опрашивали, это требует согласия и этической проверки. Поэтому взяли открытые реальные данные: '
+         'SAVINGS Trial, банковские транзакции 223 студентов из Великобритании и Австралии, рандомизированное исследование про цели накопления. '
+         'Для каждого студента доход и расходы за 30 дней идут прямо в нашу формулу. Цель 1000 фунтов, покупка 4 платежа по 150.')
+
 
 # ================================================================== 3  results (light)
 s = prs.slides.add_slide(BLANK)
 background(s, WHITE)
-title(s, 'Correct and fast. The personas ignore the framing')
+title(s, 'Correct, fast, and most goals are out of reach')
 COLS = [0.7, 4.85, 9.0]
-heads = ['Correct', 'Fast', 'Framing effect']
+heads = ['Correct', 'Fast', 'Real students']
 for i, (x, h) in enumerate(zip(COLS, heads)):
     badge(s, x, 1.7, str(i + 1))
     text(s, x + 0.6, 1.72, 3.2, 0.4, h, size=20, color=INK, font=HEAD)
@@ -231,8 +228,8 @@ for i, (x, h) in enumerate(zip(COLS, heads)):
 # 1  correctness
 mism = VERIFY['workload_timeline_mismatches'] + VERIFY['grid_mismatches']
 BR = VERIFY['eq4_branch_counts']
-text(s, COLS[0], 2.35, 3.7, 1.5, str(mism), size=110, color=INK, font=HEAD)
-text(s, COLS[0], 3.95, 3.7, 0.4, f'mismatches in {N_CASES} cases', size=18, color=INK, bold=True)
+text(s, COLS[0], 2.35, 3.7, 1.5, str(mism + REAL['verification_mismatches']), size=110, color=INK, font=HEAD)
+text(s, COLS[0], 3.95, 3.7, 0.4, f'mismatches in {N_CASES + REAL["n_used"]} cases', size=18, color=INK, bold=True)
 text(s, COLS[0], 4.45, 3.5, 1.2,
      f'Both timelines, all three branches of the formula: {BR["reached during installments"]} profiles reach the goal during the installments, '
      f'{BR["reached after installments"]} after, {BR["infeasible (F<=0 or H<0)"]} cannot reach it.', size=13, color=GREY)
@@ -249,38 +246,32 @@ text(s, COLS[1], 5.35, 3.6, 1.0,
      f'About 40× under the limit. Each extra profile adds {F["Proposed"]["b_us_per_profile"]:.2f} µs.',
      size=13, color=GREY)
 
-# 3  forest plot of the two planned contrasts (drawn, not an image)
-lo, hi = -1.25, 0.75
-PX, PW = COLS[2] + 1.35, 2.25
-
-
-def px(v):
-    return PX + PW * (v - lo) / (hi - lo)
-
-
-line(s, px(0), 2.35, px(0), 3.95, color=MID, width=1, dash=MSO_LINE_DASH_STYLE.DASH)
-for j, (lab, c) in enumerate([('C − B\ngoal reachable', CB), ('B − A\nwould buy', BA)]):
-    y = 2.7 + j * 0.75
-    text(s, COLS[2], y - 0.24, 1.3, 0.5, lab, size=11, color=INK)
-    line(s, px(c['ci_low']), y, px(c['ci_high']), y, color=INK, width=2)
-    dot(s, px(c['estimate']), y, 0.16, INK)
-    text(s, px(c['ci_high']) + 0.08, y - 0.13, 1.0, 0.3, minus(c['estimate'], '{:+.2f}'), size=11, color=GREY)
-text(s, px(0) - 0.4, 3.95, 0.8, 0.25, '0', size=10, color=GREY, align=PP_ALIGN.CENTER)
-text(s, COLS[2], 4.3, 3.7, 0.4, 'Both intervals cross zero', size=18, color=INK, bold=True)
-text(s, COLS[2], 4.75, 1.6, 0.9, f'r = {NEED["corr_need_purchase"]:.2f}', size=34, color=INK, font=HEAD)
-text(s, COLS[2] + 1.75, 4.82, 2.1, 0.9,
-     f'need for headphones vs. wish to buy. The card explains R² = {NEED["r2_condition_only"]:.3f}.',
-     size=12, color=GREY)
-text(s, COLS[2], 5.75, 3.7, 0.6, 'Bars: 95% CI on 1–7 scale points, n = 40 per group.', size=11, color=GREY)
+# 3  real data: feasibility bars
+text(s, COLS[2], 2.35, 3.8, 1.5, pct(RB['reachable_without']), size=88, color=INK, font=HEAD)
+text(s, COLS[2], 3.95, 3.7, 0.4, 'can reach £1 000 at all', size=18, color=INK, bold=True)
+bars = [('saving only', RB['reachable_without']), ('with 4 × £150', RB['reachable_with'])]
+for j, (lab, v) in enumerate(bars):
+    y = 4.5 + j * 0.45
+    text(s, COLS[2], y, 1.4, 0.3, lab, size=11, color=GREY)
+    rect(s, COLS[2] + 1.45, y + 0.04, 2.2, 0.26, SOFT)
+    rect(s, COLS[2] + 1.45, y + 0.04, max(2.2 * v, 0.05), 0.26, INK)
+    text(s, COLS[2] + 1.45 + 2.2 * v + 0.05, y, 0.7, 0.3, pct(v), size=11, color=INK)
+text(s, COLS[2], 5.45, 3.7, 1.0,
+     f'Median delay {RB["median_delay_months"]:.0f} months. Income ±10% moves the share to '
+     f'{pct(SM["reachable_without"])} / {pct(SP["reachable_without"])}: most live near zero surplus.',
+     size=13, color=GREY)
 footer(s, 3)
 notes(s, '[2:30–4:00]\n'
          f'Первое: 0 расхождений на {N_CASES} случаях, и все три ветки формулы реально встречаются: 244, 44 и 42 профиля. '
          f'Второе: один профиль считается за {SINGLE:.0f} микросекунд при пороге 1 миллисекунда, запас около 40 раз даже по верхней границе. '
          'Каждый дополнительный профиль стоит 1,27 мкс. Помесячная симуляция той же задачи быстрее, '
          'то есть время уходит на проверку входа и сборку ответа, а не на арифметику. '
-         'Третье: у персон эффекта подачи нет. Оба контраста около нуля, интервалы пересекают ноль. '
-         'Решение о покупке объясняет потребность в наушниках, r = 0,75, а карточка почти ничего. '
-         'Этот вопрос был в анкете, но в плане анализа его не было. Это главная находка претеста.')
+         f'Третье: на реальных данных калькулятор тоже без ошибок, но картина жёсткая. Медианный студент тратит почти всё: '
+         f'доход 953, расходы 991 фунт в месяц. Цель в 1000 фунтов вообще достижима только для {pct(RB["reachable_without"])}, '
+         f'а с рассрочкой 4 по 150 только для {pct(RB["reachable_with"])}, задержка около 2 месяцев. '
+         f'При доходе минус 10% доля падает до {pct(SM["reachable_without"])}, плюс 10% растёт до {pct(SP["reachable_without"])}. '
+         'То есть главная проблема не скорость, а то, что у большинства цель недостижима, и калькулятор должен это честно говорить.')
+
 
 # ================================================================== 4  conclusion (dark)
 s = prs.slides.add_slide(BLANK)
@@ -289,14 +280,14 @@ title(s, 'What we can claim, and what we can’t', color=WHITE)
 cols = [
     ('SHOWN', ['Both timelines are correct.',
                'Microseconds per profile. A network request or a model call costs far more.',
-               'The pre-test found a variable the plan ignored: need for the product.']),
-    ('NOT SHOWN', ['Anything about real students. Personas answer more alike than people do.',
-                   'No effect in personas does not mean no effect in people.',
-                   'Budgets are synthetic; the benchmark ran on one laptop.']),
+               f'On {REAL["n_used"]} real budgets only {pct(RB["reachable_without"])} can reach the goal; {pct(RB["warning_share"])} get the warning.']),
+    ('NOT SHOWN', ['Almaty: the real budgets are UK and Australian, 2017–18.',
+                   'Whether the card changes decisions: no experiment yet.',
+                   'Own-account transfers can’t be separated; benchmark on one laptop.']),
     ('NEXT', ['Run A/B/C with students after consent and ethics review.',
-              'Ask about need before showing the card.',
-              'Put the delay in months on the card itself.',
-              'Pre-register C − B and B − A, size the sample for a small effect.']),
+              'Collect Almaty budgets the same way, with consent.',
+              'Explain why a goal is unreachable, not only when.',
+              'Put the delay in months on the card itself.']),
 ]
 for i, (h, items) in enumerate(cols):
     x = 0.7 + i * 4.15
@@ -309,11 +300,9 @@ text(s, 0.7, 5.98, 11.9, 0.4, [[('github.com/nurtore067/student-saving-research'
 footer(s, 4, GREY)
 notes(s, '[4:00–5:00]\n'
          'Что мы можем утверждать: сроки считаются верно, затраты в микросекундах, это ничто рядом с сетью или вызовом модели. '
-         'Главное: претест показал переменную, которую план анализа пропускал, потребность в товаре. '
-         'Чего мы не утверждаем: ничего о студентах. Персоны отвечают однообразнее людей, '
-         'и отсутствие эффекта у них не значит, что его нет у людей. Бюджеты синтетические, замеры на одном ноутбуке. '
-         'Дальше: исследование со студентами после согласия и этической проверки, потребность спрашивать до карточки, '
-         'задержку в месяцах показывать прямо на карточке, заранее зарегистрировать два контраста. '
+         'Главное: на реальных бюджетах студентов цель достижима меньше чем у половины, а рассрочка почти всех лишает шанса. '
+         'Чего мы не утверждаем: данные из Великобритании и Австралии, не из Алматы, и эксперимент с карточкой ещё не проводился. '
+         'Дальше: собрать такие же данные в Алматы с согласием, объяснять, почему цель недостижима, и показывать задержку в месяцах. '
          'Всё воспроизводится одной командой. Спасибо, готовы к вопросам.')
 
 # ================================================================== 5  backup (light)
@@ -332,7 +321,7 @@ text(s, 0.7, 4.6, 5.8, 1.8, [
     'i5-13420H, 15.7 GB, Windows 11, Python 3.12.10, commit d901d04',
     'GC off; 5 sessions × 100 blocks; 0 of 7 500 batches failed',
     f'Fit: time = a + b·n,  a = {F["Proposed"]["a_us"]:.0f} µs,  b = {F["Proposed"]["b_us_per_profile"]:.2f} µs per profile',
-    'Without B3 and C3 (broke answer order): C − B = ' + minus(P['sensitivity_without_B3_C3']['primary_C_minus_B_goal_change']['estimate'], '{:+.2f}')],
+    f'Real data: {REAL["n_used"]} of {REAL["n_students_in_file"]} students with ≥ 28 days; {REAL["latency"]["us_per_profile_median"]:.1f} µs per real profile'],
     size=13, color=INK, space=6)
 
 # native log-log chart of median batch latency
@@ -387,12 +376,10 @@ at = ch.category_axis.axis_title.text_frame.paragraphs[0].runs[0].font
 at.size = Pt(10); at.bold = False; at.name = BODY; at.color.rgb = GREY
 footer(s, 5)
 notes(s, 'Запасной слайд, открываем только по вопросу.\n\n'
-         'Почему персоны, а не студенты? Эксперимент с тремя группами и личными бюджетами требует согласия, набора и этической проверки. '
-         'Персоны проверяют только анкету и дизайн; исследование на людях следующее.\n'
-         'Почему им вообще верить? Для эффектов мы им не верим. Но цену они поняли правильно в 93–98% случаев, '
-         'а заявленная потребность совпала с заданной в профиле, r = 0,92.\n'
-         'Сессии не независимы? Интервалы ресэмплируют сначала сессии, потом персон.\n'
-         'Отклонения от протокола? B3 и C3 нарушили порядок ответов; без них C − B = +0,03, вывод тот же.\n'
+         'Почему не свои студенты? Опрос про личные бюджеты требует согласия и этической проверки. Взяли открытые данные, собранные с согласием.\n'
+         'Почему Великобритания и Австралия? Других открытых транзакций студентов с целью накопления мы не нашли; ограничение указано в статье.\n'
+         'Как считали доход? Все поступления и все траты за период, делённые на число дней и умноженные на 30. Переводы между своими счетами отделить нельзя.\n'
+         'Группы исследования? Цель-сеттинг минус контроль по медиане свободных денег −5,5 фунта [−19; 11], различия нет.\n'
          'Отношение к Baseline? Baseline почти ничего не делает, поэтому честный ориентир — помесячная симуляция той же задачи (0,54 от нашего времени).')
 
 out = Path(__file__).resolve().parent / 'P821_defense.pptx'
