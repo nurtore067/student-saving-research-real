@@ -294,7 +294,7 @@ for i, (h, items) in enumerate(cols):
     text(s, x, 1.75, 3.7, 0.35, h, size=13, color=LIME if i != 1 else MID, bold=True)
     text(s, x, 2.25, 3.65, 3.6, items, size=16, color=WHITE, space=12)
 line(s, 0.7, 5.75, 12.63, 5.75, color=DARK2, width=1)
-text(s, 0.7, 5.98, 11.9, 0.4, [[('github.com/nurtore067/student-saving-research', {'color': WHITE}),
+text(s, 0.7, 5.98, 11.9, 0.4, [[('github.com/nurtore067/student-saving-research-real', {'color': WHITE}),
                                 ('      python run_final.py', {'color': LIME, 'font': MONO}),
                                 ('   rebuilds every number and figure', {'color': MID})]], size=15)
 footer(s, 4, GREY)

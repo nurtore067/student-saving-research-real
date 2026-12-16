@@ -2,6 +2,8 @@
 
 **Gumar Nurtore and Kydyralina Akniet — Narxoz University, Research Methods, Final Exam (P821)**
 
+> Real-data version of [nurtore067/student-saving-research](https://github.com/nurtore067/student-saving-research) (full history kept). The original repository keeps the synthetic/LLM-persona version.
+
 A deterministic calculator that tells a student how many months a saving goal takes with and without a
 four-payment purchase, plus three checks: independent verification (TQ1), a multi-session execution-cost
 benchmark (TQ2), and an evaluation on **real bank-transaction data of 223 university students** from the public
