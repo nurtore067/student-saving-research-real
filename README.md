@@ -21,8 +21,7 @@ python run_final.py --measure   # additionally re-runs the 5-session benchmark o
 ```
 
 Conda: `conda env create -f environment.yml && conda activate saving-research-task3`.
-No GPU, API key or network access is needed. Persona answers are archived rather than regenerated, because
-asking a language model again gives different answers.
+No GPU, API key or network access is needed. The real data file is included in `data/real/`.
 
 ## Results (final paper)
 
@@ -45,11 +44,11 @@ The earlier LLM-persona pre-test is archived in `data/llm_personas/` but is no l
 | `src/mentor_preview.py` | The calculator (`plan_preview`) |
 | `src/verify_calculator.py` | Independent reference simulation, boundary grid, branch counts |
 | `src/final_benchmark.py` | 5-session benchmark: Baseline / Proposed / MonthSim, loads 1–10,000 |
-| `src/final_analysis.py` | Hierarchical bootstrap, paired contrasts, a + b·n fit, persona contrasts, figures |
+| `src/final_analysis.py` | Hierarchical bootstrap, paired contrasts, a + b·n fit, archived persona contrasts, figures |
 | `scripts/build_llm_personas.py` | Builds the 120 persona profiles and A/B/C cards |
 | `scripts/collect_llm_personas.py` | Merges and checks the raw persona answers |
 | `data/llm_personas/` | Inputs, raw answers per session, merged CSV |
-| `docs/llm_persona_protocol.md` | Model, instruction text, blinding, order, deviations |
+| `docs/llm_persona_protocol.md` | Archive only: earlier LLM-persona pre-test, not part of the final paper |
 | `docs/response_to_reviewers.md` | Every reviewer comment and how it was addressed |
 | `scripts/generate_dataset.py`, `data/synthetic/` | The 330 synthetic profiles (seeds 3242–3245) |
 | `run_task3.py`, `src/task3_*.py`, `reports/task3_report.md` | Task 3/4 single-session benchmark, kept for provenance (note: `run_task3.py` regenerates the old README) |
@@ -58,17 +57,17 @@ The earlier LLM-persona pre-test is archived in `data/llm_personas/` but is no l
 
 The benchmark ran on 2026-12-15 on an Intel Core i5-13420H laptop (15.7 GB RAM, Windows 11 build 26100,
 High performance plan, CPython 3.12.10) at commit `d901d04`; each session's metadata is in
-`data/raw/final/session_*_meta.json`. LLM personas were answered by Claude Code subagents
-(`claude-sonnet-5-5`); see the protocol for the two sessions that broke the answer order.
+`data/raw/final/session_*_meta.json`. Real data: SAVINGS Trial, Mendeley Data, doi:10.17632/3knnrb8x6d.1 (CC BY 4.0).
 
 ## Limitations
 
-LLM personas are not students and are less variable than people; a null effect here is not a null effect
-in students. Synthetic budgets are design assumptions, not Almaty data. Timing is from one laptop.
+The real budgets are UK and Australian students (2017–18), not Almaty; transfers between own accounts, loans and
+tuition cannot be separated in the anonymised data. Synthetic budgets are design assumptions used only as a stress
+test. The effect of the calculator on decisions has not been tested with people. Timing is from one laptop.
 
 ## AI use
 
-Claude (Anthropic) assisted with code, the persona simulation and documentation; ChatGPT assisted in earlier
+Claude (Anthropic) assisted with code, data search and documentation; ChatGPT assisted in earlier
 tasks. The authors checked the results and are responsible for the conclusions.
 
-[MIT license](LICENSE). No personal data is included.
+[MIT license](LICENSE). The real data are anonymised by their authors; no names or account numbers are included.
