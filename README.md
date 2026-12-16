@@ -4,8 +4,9 @@
 
 A deterministic calculator that tells a student how many months a saving goal takes with and without a
 four-payment purchase, plus three checks: independent verification (TQ1), a multi-session execution-cost
-benchmark (TQ2), and a pre-test of the planned A/B/C price-framing study on 120 LLM-simulated respondents (TQ3).
-No real students were surveyed. LLM personas are a pre-test of the questionnaire, not evidence about people.
+benchmark (TQ2), and an evaluation on **real bank-transaction data of 223 university students** from the public
+SAVINGS Trial (TQ3; Mendeley Data, doi:10.17632/3knnrb8x6d.1, CC BY 4.0, file in `data/real/`).
+The synthetic profiles are kept only as a stress-test workload.
 
 ## Reproduce in one command
 
@@ -27,10 +28,12 @@ asking a language model again gives different answers.
 |---|---|---|
 | TQ1 correctness | Both timelines match a month-by-month reference: 330/330 profiles, 97/97 boundary cases. Branches of Eq. (3): 244 during installments, 44 after, 42 infeasible (warning). | `data/processed/calculator_verification.json` |
 | TQ2 cost | One profile: median 16.3 µs (95% CI upper 25 µs), requirement < 1 ms met. Marginal cost 1.27 µs/profile + 23 µs overhead. Same-task MonthSim needs 0.54× the calculator's time: validation and output construction dominate. 0 errors in 7,500 batches. | `data/processed/final_benchmark_*.csv`, `data/raw/final/` |
-| TQ3 LLM pre-test | No framing or guidance effect: C−B attainability change −0.02 [−0.25, 0.20]; B−A purchase intention −0.25 [−1.10, 0.60]. Purchase intention follows stated headphone need (r = 0.75, R² 0.56 vs 0.004 for condition). | `data/llm_personas/llm_responses.csv`, `data/processed/final_results.json` |
+| TQ3 real data | 223 students (Warwick UK, Monash AU): median money in £953/month, out £991, surplus −£6. A £1000 goal is feasible for 41% saving only and 12% with a 4×£150 purchase (median delay 2 months); 88% get the affordability warning. ±10% income → 18% / 75% feasible. 0 mismatches vs the month-by-month reference; 1.3 µs per real profile. | `src/real_data_eval.py`, `data/processed/real_results.json`, `data/processed/real_profiles.csv` |
 
 ![Latency](reports/figures/final_latency_vs_load.png)
-![Personas](reports/figures/final_personas.png)
+Real-data figure: `paper/figures/real_data.pdf`.
+
+The earlier LLM-persona pre-test is archived in `data/llm_personas/` but is no longer part of the paper.
 
 ## Layout
 

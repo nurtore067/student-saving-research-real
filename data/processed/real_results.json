@@ -1,0 +1,87 @@
+{
+  "n_students_in_file": 224,
+  "n_used": 223,
+  "min_days": 28,
+  "scenario": {
+    "goal_gbp": 1000,
+    "installments": 4,
+    "payment_gbp": 150,
+    "aud_gbp": 0.58
+  },
+  "income_median": 953.0,
+  "spend_median": 991.0,
+  "free_median": -6.0,
+  "share_free_positive": 0.4080717488789238,
+  "base": {
+    "reachable_without": 0.4080717488789238,
+    "reachable_with": 0.1210762331838565,
+    "median_months_without": 15.0,
+    "median_months_with": 6.0,
+    "median_delay_months": 2.0,
+    "warning_share": 0.8789237668161435
+  },
+  "branches": {
+    "no surplus (F<=0)": 132,
+    "instalment unaffordable (H<0)": 64,
+    "goal after instalments": 15,
+    "goal during instalments": 12
+  },
+  "sensitivity": {
+    "income_-10%": {
+      "reachable_without": 0.17937219730941703,
+      "reachable_with": 0.08520179372197309,
+      "median_months_without": 8.5,
+      "median_months_with": 5.0,
+      "median_delay_months": 1.0,
+      "warning_share": 0.9147982062780269
+    },
+    "income_+10%": {
+      "reachable_without": 0.7488789237668162,
+      "reachable_with": 0.35874439461883406,
+      "median_months_without": 8.0,
+      "median_months_with": 5.0,
+      "median_delay_months": 2.0,
+      "warning_share": 0.6412556053811659
+    }
+  },
+  "verification_mismatches": 0,
+  "latency": {
+    "us_per_profile_median": 1.1860762332302972,
+    "us_min": 1.154484299341459,
+    "us_max": 1.2099551561083894,
+    "n_profiles": 223
+  },
+  "arms": {
+    "Habit_minus_Control_median_surplus": {
+      "est": -8.0,
+      "ci95": [
+        -20.0,
+        16.5
+      ]
+    },
+    "Goal-setting_minus_Control_median_surplus": {
+      "est": -5.5,
+      "ci95": [
+        -19.0,
+        11.0
+      ]
+    }
+  },
+  "by_arm": {
+    "Control": {
+      "n": 84,
+      "free_median": -1.0,
+      "positive": 0.42857142857142855
+    },
+    "Goal-setting": {
+      "n": 72,
+      "free_median": -6.5,
+      "positive": 0.3472222222222222
+    },
+    "Habit": {
+      "n": 67,
+      "free_median": -9.0,
+      "positive": 0.44776119402985076
+    }
+  }
+}

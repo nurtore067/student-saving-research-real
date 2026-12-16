@@ -30,9 +30,10 @@ def main() -> None:
     step('Calculator verification (TQ1)', '-m', 'src.verify_calculator')
     if a.measure:
         step('Benchmark, 5 sessions (TQ2)', '-m', 'src.final_benchmark', '--sessions', '5')
-    step('Merge LLM-persona answers (TQ3)', 'scripts/collect_llm_personas.py')
+    step('Merge archived LLM-persona answers (not in paper)', 'scripts/collect_llm_personas.py')
     step('Statistics and figures', '-m', 'src.final_analysis')
-    for name in ['final_latency_vs_load.pdf', 'final_personas.pdf']:
+    step('Real student data, SAVINGS Trial (TQ3)', '-m', 'src.real_data_eval')
+    for name in ['final_latency_vs_load.pdf']:
         shutil.copy(ROOT / 'reports/figures' / name, ROOT / 'paper/figures' / name)
     print('\nDone: data/processed/final_*.csv|json, reports/figures/final_*, paper/figures/')
 
