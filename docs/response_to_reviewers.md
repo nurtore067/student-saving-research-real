@@ -13,14 +13,14 @@ Locations refer to the final paper (`paper/main.tex`). R1 = Review 1 (Major Revi
 | R1-M7, R2-M3 generator under-described | Ranges and distributions given; workload described as stress-test, not Almaty-calibrated; every seed labelled by purpose. Survey fields no longer enter the benchmark section. | §II-D, Table I |
 | R1-M8, R2-M4, R2-m1 reproducibility, footnote | Footnote gives the URL, release tag and the benchmark commit (`d901d04`, clean tree). `python run_final.py` rebuilds every number and figure; `--measure` re-runs the benchmark. | Footnote, README |
 | R1-m1 Table I placement | Table I placed next to its first citation. | §II-C |
-| R1-m2 stable-budget assumption | Stated as a conditional calculation, not a forecast; sensitivity table not added for space — timelines are monotone in F and recomputable by the script. | §II-A |
+| R1-m2 stable-budget assumption | Stated as a conditional calculation, not a forecast. ±10% income sensitivity added on real budgets: feasible share 41% → 18% / 75%. | §II-A, §III-C, Table III |
 | R1-m3 CPU name | Intel Core i5-13420H, 15.7 GB RAM. | Table I |
 | R1-m4 abstract too detailed | Measurement details moved to Methods. | Abstract |
 | R1-m5, R2-m4 labels and log axes | One naming (Baseline / Proposed / MonthSim; "personalized" mapped once). Axis in µs, larger caps. | §II-C, Fig. 1 |
 | R1-m6 unsupported design principle | Removed. | — |
-| R2-m2 overbars in Eq. 1 | Defined: group mean of individual changes. | §II-E |
+| R2-m2 overbars in Eq. 1 | The group-mean contrast with overbars belonged to the survey design, which is no longer reported; the final paper has no overbar notation. Every symbol in Eqs. 1–3 is defined in §II-A. | §II-A |
 | R2-m5 cost comparison relevance | Shown that cost is dominated by validation and output construction (MonthSim is 0.54× the calculator); framed as component feasibility. | §III-B, §IV |
-| R2-m6 RQ1/RQ3 analyses | Product need added as planned covariate/moderator; recommendations for the human study listed. | §IV, §V |
+| R2-m6 RQ1/RQ3 analyses | RQ1 (attainability) is now analysed on real budgets: share of students for whom the goal is feasible with/without the installment, and the delay. RQ3 (moderation by baseline attainability) is approximated by the ±10% income sensitivity. Framing effects on people remain open. | §III-C, §IV |
 
 ## Update (final-exam-v2): real student data
 
