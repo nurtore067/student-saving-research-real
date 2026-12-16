@@ -46,9 +46,9 @@
   },
   "verification_mismatches": 0,
   "latency": {
-    "us_per_profile_median": 1.2133856494013102,
-    "us_min": 1.212152482256828,
-    "us_max": 1.2506726417155944,
+    "us_per_profile_median": 1.1946412425638582,
+    "us_min": 1.1811434863460972,
+    "us_max": 1.2265695018835798,
     "n_profiles": 223
   },
   "arms": {
@@ -82,6 +82,25 @@
       "n": 67,
       "free_median": -9.0,
       "positive": 0.44776119402985076
+    }
+  },
+  "synthetic_vs_real": {
+    "payment_share_of_income": 0.02857142857142857,
+    "goal_share_of_income": 0.6867163401834715,
+    "scaled_payment_gbp": 27,
+    "scaled_goal_gbp": 654,
+    "synthetic": {
+      "n": 330,
+      "share_F_positive": 0.8818181818181818,
+      "median_savings_rate": 0.5699023199023199,
+      "feasible_with_purchase": 0.8727272727272727
+    },
+    "real": {
+      "n": 223,
+      "share_F_positive": 0.4080717488789238,
+      "median_savings_rate": -0.0034129692832764505,
+      "feasible_without_scaled": 0.4080717488789238,
+      "feasible_with_scaled": 0.2600896860986547
     }
   }
 }

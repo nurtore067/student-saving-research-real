@@ -280,7 +280,8 @@ title(s, 'What we can claim, and what we can’t', color=WHITE)
 cols = [
     ('SHOWN', ['Both timelines are correct.',
                'Microseconds per profile. A network request or a model call costs far more.',
-               f'On {REAL["n_used"]} real budgets only {pct(RB["reachable_without"])} can reach the goal; {pct(RB["warning_share"])} get the warning.']),
+               f'On {REAL["n_used"]} real budgets only {pct(RB["reachable_without"])} can reach the goal; {pct(RB["warning_share"])} get the warning.',
+               'Our synthetic budgets were too optimistic: 87% vs 26% feasible with the purchase, scaled to income.']),
     ('NOT SHOWN', ['Almaty: the real budgets are UK and Australian, 2017–18.',
                    'Whether the card changes decisions: no experiment yet.',
                    'Own-account transfers can’t be separated; benchmark on one laptop.']),
@@ -301,6 +302,7 @@ footer(s, 4, GREY)
 notes(s, '[4:00–5:00]\n'
          'Что мы можем утверждать: сроки считаются верно, затраты в микросекундах, это ничто рядом с сетью или вызовом модели. '
          'Главное: на реальных бюджетах студентов цель достижима меньше чем у половины, а рассрочка почти всех лишает шанса. '
+         'И в конце мы сравнили с нашей синтетикой, переведя всё в доли от дохода: там цель с рассрочкой достижима у 87%, у реальных студентов у 26%. Синтетика была слишком оптимистичной. '
          'Чего мы не утверждаем: данные из Великобритании и Австралии, не из Алматы, и эксперимент с карточкой ещё не проводился. '
          'Дальше: собрать такие же данные в Алматы с согласием, объяснять, почему цель недостижима, и показывать задержку в месяцах. '
          'Всё воспроизводится одной командой. Спасибо, готовы к вопросам.')

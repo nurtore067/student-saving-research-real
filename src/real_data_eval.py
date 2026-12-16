@@ -31,6 +31,7 @@ import numpy as np
 import pandas as pd
 
 from src.mentor_preview import plan_preview
+from src.task3_benchmark import load_profiles as load_synthetic
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data' / 'real' / 'SAVINGSTrial.csv'
@@ -141,6 +142,34 @@ def summarise(ev: pd.DataFrame) -> dict:
                 warning_share=float(ev.warn.mean()))
 
 
+def synthetic_vs_real(g: pd.DataFrame) -> dict:
+    """Scale-free comparison: everything as a share of monthly income.
+
+    The synthetic KZT scenario (payment 6000, goal R) is rescaled to the real data
+    by the ratio of median incomes, so both use the same payment/income and goal/income.
+    """
+    S = pd.DataFrame(load_synthetic())
+    S['F'] = S.income - S.essential_spend - S.existing_payments
+    S['R'] = (S.target - S.already_saved).clip(lower=0)
+    p_share = 6000 / S.income.median()
+    g_share = float((S.R / S.income).median())
+    mi = float(g.income.median())
+    p, goal = int(round(p_share * mi)), int(round(g_share * mi))
+    wo = w = 0
+    for _, r in g.iterrows():
+        o = plan_preview(income=max(0, int(r.income)), essential_spend=max(0, int(r.essential_spend)),
+                         existing_payments=0, target=goal, already_saved=0, installments=K, installment_payment=p)
+        wo += o['months_to_goal_without_purchase'] is not None
+        w += o['months_to_goal_with_installments'] is not None
+    rate = lambda D: float((D.F / D.income.where(D.income > 0)).median())
+    gr = g.assign(F=g.free)
+    return dict(payment_share_of_income=p_share, goal_share_of_income=g_share, scaled_payment_gbp=p, scaled_goal_gbp=goal,
+                synthetic=dict(n=len(S), share_F_positive=float((S.F > 0).mean()), median_savings_rate=rate(S),
+                               feasible_with_purchase=float(((S.F > 0) & (S.F >= 6000)).mean())),
+                real=dict(n=len(g), share_F_positive=float((g.free > 0).mean()), median_savings_rate=rate(gr),
+                          feasible_without_scaled=wo / len(g), feasible_with_scaled=w / len(g)))
+
+
 def figure(g: pd.DataFrame, ev: pd.DataFrame) -> None:
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.6))
     for col, lab, ls in [('without', 'saving only', '-'), ('with_', f'with {K}x£{P} instalments', '--')]:
@@ -179,6 +208,7 @@ def main() -> None:
     res['arms'] = arms
     res['by_arm'] = g.groupby('arm').agg(n=('free', 'size'), free_median=('free', 'median'),
                                          positive=('free', lambda x: float((x > 0).mean()))).to_dict('index')
+    res['synthetic_vs_real'] = synthetic_vs_real(g)
     figure(g, ev)
     (PROC / 'real_results.json').write_text(json.dumps(res, indent=2, default=float), encoding='utf-8')
     print(json.dumps(res, indent=1, default=lambda x: round(float(x), 3)))
