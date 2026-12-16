@@ -180,7 +180,7 @@ background(s, WHITE)
 title(s, 'One calculator, three checks')
 checks = [
     ('1', 'Are both timelines right?',
-     'Compared with an independent month-by-month simulation on 330 synthetic budgets and 97 edge cases.'),
+     f'Compared with an independent month-by-month simulation: 330 synthetic budgets, 97 edge cases, {REAL["n_used"]} real students.'),
     ('2', 'Is it fast enough?',
      'Limit fixed before the run: 1 ms per profile. Three methods, 1 to 10 000 profiles, 5 separate sessions.'),
     ('3', 'What does it say to real students?',

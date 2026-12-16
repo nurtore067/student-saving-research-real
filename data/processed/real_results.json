@@ -46,9 +46,9 @@
   },
   "verification_mismatches": 0,
   "latency": {
-    "us_per_profile_median": 1.1860762332302972,
-    "us_min": 1.154484299341459,
-    "us_max": 1.2099551561083894,
+    "us_per_profile_median": 1.2133856494013102,
+    "us_min": 1.212152482256828,
+    "us_max": 1.2506726417155944,
     "n_profiles": 223
   },
   "arms": {

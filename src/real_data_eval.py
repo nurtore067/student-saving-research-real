@@ -153,7 +153,7 @@ def figure(g: pd.DataFrame, ev: pd.DataFrame) -> None:
         v = g.loc[g.arm == arm, 'free'].clip(-1500, 1500)
         ax[1].hist(v, bins=25, histtype='step', color=c, label=f'{arm} (n={len(v)})')
     ax[1].axvline(0, color='0.5', lw=0.6); ax[1].axvline(P, color='0.5', lw=0.6, ls=':')
-    ax[1].set_xlabel('monthly surplus F (£, clipped ±1500)'); ax[1].legend(fontsize=6, frameon=False)
+    ax[1].set_xticks([-1500, -750, 0, 750, 1500]); ax[1].set_xlabel('monthly surplus F (£, clipped ±1500)'); ax[1].legend(fontsize=6, frameon=False)
     ax[1].set_title('(b) surplus by trial arm', fontsize=8)
     fig.tight_layout(); fig.savefig(FIG / 'real_data.pdf'); plt.close(fig)
 
